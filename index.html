@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MonCompteur est un compteur de mots et de caractères gratuit. Comptez les mots, lettres, caractères, phrases et estimez le temps de lecture de votre texte.">
+  <meta name="theme-color" content="#176b52">
+  <title>MonCompteur – Compteur de mots et caractères gratuit</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #176b52;
+      --green-dark: #10513e;
+      --mint: #eaf5ef;
+      --ink: #17231e;
+      --muted: #64736b;
+      --line: #dce7e0;
+      --paper: #ffffff;
+      --bg: #f5f8f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar {
+      max-width: 1000px;
+      margin: auto;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      color: white;
+      background: var(--green);
+      font-size: 19px;
+    }
+    .top-note { color: var(--muted); font-size: .88rem; }
+    main {
+      width: min(900px, calc(100% - 32px));
+      margin: 48px auto 60px;
+    }
+    .intro { text-align: center; margin-bottom: 28px; }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: var(--green-dark);
+      background: var(--mint);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.055em;
+    }
+    .intro p { max-width: 620px; margin: 0 auto; color: var(--muted); }
+    .tool {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(24, 58, 42, .06);
+    }
+    .editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .privacy { color: var(--muted); font-size: .78rem; font-weight: 500; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 250px;
+      resize: vertical;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      color: var(--ink);
+      background: #fcfefd;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.65;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(23, 107, 82, .12);
+    }
+    textarea::placeholder { color: #9aa79f; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fbfdfb;
+    }
+    .stat strong {
+      display: block;
+      color: var(--green);
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+    }
+    .stat span { color: var(--muted); font-size: .83rem; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .12s, background .12s;
+    }
+    button:active { transform: translateY(1px); }
+    .primary { color: white; background: var(--green); }
+    .primary:hover { background: var(--green-dark); }
+    .secondary { color: var(--green-dark); background: var(--mint); }
+    .secondary:hover { background: #dcefe4; }
+    .plain { color: var(--muted); background: transparent; border: 1px solid var(--line); }
+    .plain:hover { background: #f4f8f5; }
+    button:focus-visible { outline: 3px solid #9ccbb5; outline-offset: 2px; }
+    #status { min-height: 1.3em; margin: 10px 0 0; color: var(--green-dark); font-size: .85rem; }
+    .below {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .info {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+    .info h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .info p, .info li { color: var(--muted); font-size: .9rem; }
+    .info p { margin: 0; }
+    .info ul { margin: 8px 0 0; padding-left: 20px; }
+    footer {
+      padding: 24px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: .82rem;
+    }
+    @media (max-width: 640px) {
+      main { margin-top: 32px; }
+      .topbar { padding: 14px 16px; }
+      .top-note { display: none; }
+      .tool { padding: 15px; border-radius: 16px; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .stat { padding: 12px; }
+      .below { grid-template-columns: 1fr; }
+      textarea { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="#" aria-label="MonCompteur, accueil">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MonCompteur</span>
+      </a>
+      <span class="top-note">Simple · Gratuit · Sans inscription</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <span class="eyebrow">Outil gratuit en ligne</span>
+      <h1>Compteur de mots et de caractères</h1>
+      <p>Collez ou écrivez votre texte pour compter instantanément les mots, les caractères, les lettres et bien plus.</p>
+    </section>
+
+    <section class="tool" aria-label="Compteur de texte">
+      <div class="editor-head">
+        <label for="textInput">Votre texte</label>
+        <span class="privacy">🔒 Votre texte reste dans votre navigateur</span>
+      </div>
+      <textarea id="textInput" placeholder="Commencez à écrire ou collez votre texte ici…" spellcheck="true"></textarea>
+
+      <div class="stats" aria-live="polite" aria-atomic="true">
+        <div class="stat"><strong id="words">0</strong><span>Mots</span></div>
+        <div class="stat"><strong id="chars">0</strong><span>Caractères (espaces compris)</span></div>
+        <div class="stat"><strong id="charsNoSpaces">0</strong><span>Caractères (sans espaces)</span></div>
+        <div class="stat"><strong id="letters">0</strong><span>Lettres</span></div>
+        <div class="stat"><strong id="sentences">0</strong><span>Phrases</span></div>
+        <div class="stat"><strong id="reading">0 min</strong><span>Temps de lecture estimé</span></div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="copyText" type="button">Copier le texte</button>
+        <button class="secondary" id="copyStats" type="button">Copier les statistiques</button>
+        <button class="plain" id="clearText" type="button">Effacer</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="below">
+      <article class="info">
+        <h2>Comment ça marche ?</h2>
+        <p>MonCompteur analyse votre texte au fur et à mesure de la saisie. Aucun compte n'est nécessaire et le texte n'est envoyé sur aucun serveur par cet outil.</p>
+      </article>
+      <article class="info">
+        <h2>À quoi sert le compteur ?</h2>
+        <ul>
+          <li>Vérifier la longueur d'un devoir</li>
+          <li>Compter les caractères d'un texte</li>
+          <li>Préparer un article ou un résumé</li>
+          <li>Estimer son temps de lecture</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> MonCompteur · Outil gratuit de comptage de texte
+  </footer>
+
+  <script>
+    const input = document.getElementById('textInput');
+    const $ = (id) => document.getElementById(id);
+    const number = (n) => new Intl.NumberFormat('fr-FR').format(n);
+
+    function updateCounts() {
+      const text = input.value;
+      const trimmed = text.trim();
+      const words = trimmed ? (trimmed.match(/\S+/gu) || []).length : 0;
+      const letters = (text.match(/\p{L}/gu) || []).length;
+      const sentences = trimmed ? (trimmed.match(/[.!?…]+(?=\s|$)/gu) || []).length : 0;
+      const readingMinutes = words === 0 ? 0 : Math.max(1, Math.ceil(words / 200));
+
+      $('words').textContent = number(words);
+      $('chars').textContent = number(text.length);
+      $('charsNoSpaces').textContent = number(text.replace(/\s/gu, '').length);
+      $('letters').textContent = number(letters);
+      $('sentences').textContent = number(sentences);
+      $('reading').textContent = readingMinutes + (readingMinutes > 1 ? ' min' : ' min');
+    }
+
+    async function copy(value, successMessage) {
+      if (!value) {
+        $('status').textContent = 'Il n’y a rien à copier.';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(value);
+        $('status').textContent = successMessage;
+      } catch {
+        $('status').textContent = 'La copie automatique n’est pas disponible dans ce navigateur. Sélectionnez le texte puis copiez-le manuellement.';
+      }
+    }
+
+    input.addEventListener('input', updateCounts);
+    $('copyText').addEventListener('click', () => copy(input.value, 'Texte copié !'));
+    $('copyStats').addEventListener('click', () => {
+      const stats = [
+        `Mots : ${$('words').textContent}`,
+        `Caractères (espaces compris) : ${$('chars').textContent}`,
+        `Caractères (sans espaces) : ${$('charsNoSpaces').textContent}`,
+        `Lettres : ${$('letters').textContent}`,
+        `Phrases : ${$('sentences').textContent}`,
+        `Temps de lecture estimé : ${$('reading').textContent}`
+      ].join('\n');
+      copy(stats, 'Statistiques copiées !');
+    });
+    $('clearText').addEventListener('click', () => {
+      input.value = '';
+      updateCounts();
+      $('status').textContent = 'Texte effacé.';
+      input.focus();
+    });
+    $('year').textContent = new Date().getFullYear();
+    updateCounts();
+  </script>
+</body>
+</html>
